@@ -55,8 +55,8 @@ InternalWord :: [].{
 	## This is only a decoding/looping fast path: every lane still enters `push`,
 	## preserving its exact state and per-boundary emissions.
 	fold_ascii_block : Machine, U8x16, U64, state, (state, ByteRange -> state) -> { machine : Machine, state : state }
-	fold_ascii_block = |initial_machine, vector, byte_start, initial, emit| {
-		var $machine = initial_machine
+	fold_ascii_block = |start_machine, vector, byte_start, initial, emit| {
+		var $machine = start_machine
 		var $state = initial
 		var $lane = 0.U64
 		while $lane < 16 {
