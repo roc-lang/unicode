@@ -43,7 +43,7 @@ jobs:
         run: printf 'ROC_VERSION=%s\n' "$(sed -n '1p' .roc-version)" >> "$GITHUB_ENV"
 
       - name: Install Roc
-        uses: roc-lang/setup-roc@19c9da4f0158ca74c4ac27d8999c17b5c2739cbf
+        uses: roc-lang/setup-roc@c4ad532054c48a3a67f9eba42371d9b02e0dee55
         with:
           # .roc-version is a release tag, or a nightly tag when testing nightlies.
           version: ${{ startsWith(env.ROC_VERSION, 'nightly-') && 'nightly' || env.ROC_VERSION }}
@@ -105,7 +105,7 @@ jobs:
         run: printf 'ROC_VERSION=%s\n' "$(sed -n '1p' .roc-version)" >> "$GITHUB_ENV"
 
       - name: Install Roc
-        uses: roc-lang/setup-roc@19c9da4f0158ca74c4ac27d8999c17b5c2739cbf
+        uses: roc-lang/setup-roc@c4ad532054c48a3a67f9eba42371d9b02e0dee55
         with:
           # .roc-version is a release tag, or a nightly tag when testing nightlies.
           version: ${{ startsWith(env.ROC_VERSION, 'nightly-') && 'nightly' || env.ROC_VERSION }}
@@ -147,7 +147,7 @@ jobs:
         run: printf 'ROC_VERSION=%s\n' "$(sed -n '1p' .roc-version)" >> "$GITHUB_ENV"
 
       - name: Install Roc
-        uses: roc-lang/setup-roc@19c9da4f0158ca74c4ac27d8999c17b5c2739cbf
+        uses: roc-lang/setup-roc@c4ad532054c48a3a67f9eba42371d9b02e0dee55
         with:
           # .roc-version is a release tag, or a nightly tag when testing nightlies.
           version: ${{ startsWith(env.ROC_VERSION, 'nightly-') && 'nightly' || env.ROC_VERSION }}

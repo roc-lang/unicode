@@ -1376,6 +1376,7 @@ copy_slice = |items, start, end| {
 	$copied
 }
 
+l1 : List(Bidi.ScalarInfo), U8 -> List([Some(U8), None])
 l1 = |line, paragraph_level| {
 	var $reset_at = line.len()
 	while $reset_at > 0 {
