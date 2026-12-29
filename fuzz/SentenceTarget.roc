@@ -1,4 +1,4 @@
-import fuzz.Fuzz
+import star.Fuzz
 import FuzzSupport
 import unicode.ByteRange
 import unicode.Sentence

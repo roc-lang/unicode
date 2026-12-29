@@ -53,7 +53,7 @@ jobs:
           name: fuzz-smoke-evidence
           path: |
             .roc-unicode-tmp/fuzz/reports/
-            .roc-fuzz/
+            .roc-star/
           include-hidden-files: true
           if-no-files-found: ignore
 

@@ -26,9 +26,9 @@ WORK_ROOT = ROOT / ".roc-unicode-tmp" / "fuzz"
 BIN_ROOT = WORK_ROOT / "bin"
 PERSISTENT_CORPUS_ROOT = WORK_ROOT / "corpus" / "plan-v1"
 REPORT_ROOT = WORK_ROOT / "reports"
-PLATFORM_RELEASE = "0.8.0"
-PLATFORM_BUNDLE_ID = "BUNcJDHxCd7xLVSe3WBioyXqR6tm1MqXwzwGgtnmqK43"
-PLATFORM_SHA256 = "8d7a2df0c33658e33968e774f9b62669a290fbbf05d477982458a382b89fa664"
+PLATFORM_RELEASE = "0.12.1"
+PLATFORM_BUNDLE_ID = "CjMze4KByNnYZDSbv1N3NyGWAbbuMA4mJExQ7mLUuLQ9"
+PLATFORM_SHA256 = "406bdf4a84f47e1e961e33b293ff825f7d3359baaf8cb8c6a5cf6d3188d149f2"
 SMOKE_SEED = 50
 INPUT_TIMEOUT = 5
 SUPERVISOR_MARGIN_SECONDS = 30
@@ -130,7 +130,7 @@ def verify_host() -> None:
     )
     if not supported:
         raise FuzzFailure(
-            f"roc-fuzz {PLATFORM_RELEASE} supports Linux x86-64 and Apple Silicon macOS; "
+            f"roc-star {PLATFORM_RELEASE} supports Linux x86-64 and Apple Silicon macOS; "
             f"this host reports {system} {machine}"
         )
 
@@ -325,10 +325,10 @@ def build_targets(roc: str, targets: Sequence[Target]) -> None:
         members = [target for target in TARGETS.values() if target.suite == suite]
         representative = members[0]
         expected_platform = (
-            f'https://github.com/lukewilliamboswell/roc-fuzz/releases/download/'
+            f'https://github.com/lukewilliamboswell/roc-star/releases/download/'
             f'{PLATFORM_RELEASE}/{PLATFORM_BUNDLE_ID}.tar.zst'
         )
-        if f'fuzz: platform "{expected_platform}"' not in representative.source.read_text(encoding="utf-8"):
+        if f'star: platform "{expected_platform}"' not in representative.source.read_text(encoding="utf-8"):
             raise FuzzFailure(f"{suite} platform URL differs from the runner pin")
         command([roc, "check", representative.source, "--no-cache"])
         command([

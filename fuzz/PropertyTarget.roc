@@ -1,5 +1,5 @@
 import FuzzSupport
-import fuzz.Fuzz
+import star.Fuzz
 import unicode.BidiClass
 import unicode.BidiProperties
 import unicode.ByteRange
