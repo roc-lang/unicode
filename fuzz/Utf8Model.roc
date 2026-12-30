@@ -1,5 +1,5 @@
-import fuzz.Fuzz
-import fuzz.Model
+import star.Fuzz
+import star.Model
 import unicode.ByteRange
 import unicode.Scalar
 import unicode.Utf8
@@ -32,7 +32,7 @@ World : {
 machine : Model.Machine(World, Action)
 machine = {
 	init: { history: [], status: Open, offset: 0, index: 0, agrees: Bool.True },
-	actions: |world| if (world.history.len() < 4) [Empty, Ascii, Lead, Tail, Finish] else [],
+	enabled: |world| if (world.history.len() < 4) [Empty, Ascii, Lead, Tail, Finish] else [],
 	step,
 	rules: [
 		Model.always("incremental output, consumption, and diagnostics match the tiny decoder", |world| world.agrees),
@@ -141,7 +141,7 @@ decode = |bytes| bytes.take_first(4).map(
 )
 
 Utf8Model :: [].{
-	target = Model.path_target({
+	target = Model.apply_target({
 		name: "unicode-utf8-model",
 		machine,
 		decode,

@@ -1,4 +1,4 @@
-import fuzz.Model
+import star.Model
 import ThaiOracle
 import unicode.LineBreak
 import unicode.TextPosition
@@ -18,7 +18,7 @@ tie_words = ["ก", "กข", "ขค", "ค"]
 machine : Model.Machine(World, Action)
 machine = {
 	init: { lexicon: [], clusters: [] },
-	actions: |world| {
+	enabled: |world| {
 		if world.lexicon.is_empty() {
 			[
 				Select(["ก"]),

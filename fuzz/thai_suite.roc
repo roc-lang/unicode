@@ -1,10 +1,10 @@
 app [target] {
-	fuzz: platform "https://github.com/lukewilliamboswell/roc-fuzz/releases/download/0.8.0/BUNcJDHxCd7xLVSe3WBioyXqR6tm1MqXwzwGgtnmqK43.tar.zst",
+	star: platform "https://github.com/lukewilliamboswell/roc-star/releases/download/0.12.1/CjMze4KByNnYZDSbv1N3NyGWAbbuMA4mJExQ7mLUuLQ9.tar.zst",
 	unicode: "../package/main.roc",
 }
 
-import fuzz.Fuzz
+import star.Star
 import ThaiModel
 import ThaiTarget
 
-target = Fuzz.suite([ThaiTarget.target])
+target = Star.suite([ThaiTarget.target])

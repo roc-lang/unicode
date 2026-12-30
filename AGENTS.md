@@ -38,7 +38,7 @@ compiler version they observed.
 
 ## Testing policy
 
-Prefer roc-fuzz targets that check explicit correctness invariants and use a
+Prefer roc-star targets that check explicit correctness invariants and use a
 small set of named seeds. Keep focused expectations for concrete regressions
 or semantics that a general oracle cannot distinguish. Pin upstream Unicode
 and CLDR inputs by URL and checksum in the manifest and fetch them locally

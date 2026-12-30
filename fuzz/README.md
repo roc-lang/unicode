@@ -1,6 +1,6 @@
 # Unicode fuzz suites
 
-These suites use the compiler's sanitizer coverage with roc-fuzz 0.8.0.
+These suites use the compiler's sanitizer coverage with roc-star 0.12.1.
 Each suite builds one executable whose members can be run independently.
 The driver verifies the compiler against `.roc-version` before using Roc.
 The official conformance fixtures remain the reference for Unicode semantics.

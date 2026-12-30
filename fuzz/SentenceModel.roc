@@ -1,4 +1,4 @@
-import fuzz.Model
+import star.Model
 import unicode.ByteRange
 import unicode.Sentence
 
@@ -17,7 +17,7 @@ Action : [Append(Middle), ResolveLower, ResolveUpper]
 machine : Model.Machine(World, Action)
 machine = {
 	init: { middle: [], ending: Open },
-	actions: |world| {
+	enabled: |world| {
 		if world.ending != Open {
 			return []
 		}

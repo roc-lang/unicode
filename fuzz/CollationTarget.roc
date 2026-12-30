@@ -1,5 +1,5 @@
 import FuzzSupport
-import fuzz.Fuzz
+import star.Fuzz
 import unicode.Collation
 import unicode.Locale
 import unicode.Normalization
