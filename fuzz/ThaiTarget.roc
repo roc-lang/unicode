@@ -1,4 +1,4 @@
-import fuzz.Fuzz
+import star.Fuzz
 import ThaiOracle
 import unicode.Grapheme
 import unicode.LineBreak

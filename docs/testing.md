@@ -9,7 +9,7 @@ revision when they affect the result.
 
 ## Choose the check that fits the contract
 
-Prefer coverage-guided roc-fuzz targets with correctness oracles for committed
+Prefer coverage-guided roc-star targets with correctness oracles for committed
 tests. Check invariants over generated inputs and keep a small, named seed set
 for important paths. Add direct expectations for regressions and rule outcomes
 that an invariant cannot distinguish. Use the pinned upstream conformance

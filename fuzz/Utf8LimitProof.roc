@@ -1,4 +1,4 @@
-import fuzz.Solve
+import star.Solve
 import unicode.Scalar
 
 Utf8LimitProof := [].{}
