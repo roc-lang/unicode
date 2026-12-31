@@ -100,10 +100,11 @@ pub fn build(b: *std.Build) void {
 
     // Default step: build for all targets (with cleanup first)
     const all_step = b.getInstallStep();
-    all_step.dependOn(cleanup_step);
 
     // Create copy step for all targets
     const copy_all = b.addUpdateSourceFiles();
+    // Steps without an ordering run in any order, so cleanup must precede the copy.
+    copy_all.step.dependOn(cleanup_step);
     all_step.dependOn(&copy_all.step);
 
     // Build for each Roc target
@@ -137,7 +138,6 @@ pub fn build(b: *std.Build) void {
 
     // Native step: build only for the current platform (with full cleanup first)
     const native_step = b.step("native", "Build host library for native platform only");
-    native_step.dependOn(cleanup_step);
 
     const native_target = b.standardTargetOptions(.{});
 
@@ -155,6 +155,7 @@ pub fn build(b: *std.Build) void {
     b.installArtifact(native_lib);
 
     const copy_native = b.addUpdateSourceFiles();
+    copy_native.step.dependOn(cleanup_step);
     copy_native.addCopyFileToSource(
         native_lib.getEmittedBin(),
         b.pathJoin(&.{ "targets", native_roc_target.targetDir(), native_roc_target.libFilename() }),
